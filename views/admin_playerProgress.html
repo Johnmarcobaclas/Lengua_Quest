@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lengua Quest - Player Progress</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../css/admin_dashboard.css"> 
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Firebase and custom JS -->
+    <script type="module" src="../js/admin_playerProgress.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-dark': '#1A202C', 
+                        'secondary-dark': '#2D3748',
+                        'accent-cyan': '#c3f2ff', 
+                        'accent-light': '#e0f4ff',
+                        'card-bg': 'rgba(45, 55, 72, 0.8)',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        comic: ['"Comic Neue"', 'cursive'],
+                    },
+                },
+            }
+        }
+    </script>
+</head>
+<body class="main flex flex-col">
+    <header class="header">
+        <div class="companyName">
+            <i class="fas fa-hat-wizard logo text-4xl" style="color: #c3f2ff;"></i>
+            <h2>Lengua Quest - Admin</h2>
+        </div>
+        <nav class="nav-links">
+            <a href="../views/admin_dashboard.html" class="nav-button"><i class="fas fa-chart-line"></i> Dashboard</a>
+            <a href="../views/admin_leaderboard.html" class="nav-button"><i class="fas fa-trophy"></i> Leaderboards</a>
+            <a href="../views/admin_playerProgress.html" class="nav-button active"><i class="fas fa-users"></i> Player Roster</a>
+            <a href="../views/gameCurrency.html" class="nav-button"><i class="fas fa-coins"></i> Game Currency</a>
+            <a href="../index.html" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </nav>
+    </header>
+
+    <div class="main-content p-4 md:p-8 flex-grow">
+        
+        <div class="bg-card-bg p-6 rounded-xl mb-8 border border-accent-cyan/20">
+            <h1 class="text-3xl sm:text-4xl text-accent-cyan font-comic mb-2">
+                <i class="fas fa-users mr-3 text-blue-400"></i>
+                All Player Roster & Progress
+            </h1>
+            <p class="text-accent-light font-sans text-lg">
+                View detailed metrics and overall stats for every active user. Click on a card for full stage and quiz breakdown.
+            </p>
+        </div>
+
+        <div class="admin-card">
+            <h3><i class="fas fa-list"></i> Detailed Player List</h3>
+            <p class="mb-4 text-sm text-accent-light/80">
+                Click any player card to expand or collapse the full progress view.
+            </p>
+
+            <div id="playerRosterList" class="space-y-3 max-h-[70vh] overflow-y-auto">
+                <p class="text-sm text-accent-light/60 text-center p-4">Loading player data...</p>
+            </div>
+        </div>
+        
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 LenguaQuest. All rights reserved. | Admin Control Panel</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,179 @@
+/* --- General Layout --- */
+body, html {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Comic Neue', cursive;
+  background-image: url('../assets/frontpage 1.png');
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  min-height: 100vh;
+  flex-direction: column;
+  color: #e0f4ff;
+}
+
+.main {
+  flex: 1;
+  padding: 120px 2rem 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* --- Header --- */
+.header {
+  background: rgba(14, 121, 188, 0.9);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  height: 75px;
+  padding: 20px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 20px rgba(14, 121, 188, 0.3);
+}
+
+.companyName {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.companyName .logo {
+  width: 25px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.companyName h2 {
+  font-size: 2rem;
+  color: #fff;
+  text-shadow: 3px 3px 6px rgba(0, 40, 60, 0.7);
+  animation: float 3s ease-in-out infinite;
+}
+
+.nav-links {
+  display: flex;
+  gap: 22px;
+}
+
+.nav-links a {
+  font-family: 'Comic Neue', cursive;
+  font-size: 1.2rem;
+  padding: 10px 20px;
+  text-decoration: none;
+  color: #fff;
+  transition: all 0.3s ease;
+  border-radius: 15px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background: rgba(110, 195, 247, 0.2);
+  color: #c3f2ff;
+  transform: translateY(-2px);
+}
+
+/* --- Cards --- */
+.admin-card {
+  background: rgba(14, 121, 188, 0.7);
+  border-radius: 25px;
+  padding: 2rem;
+  box-shadow: 0 0 30px rgba(110, 195, 247, 0.4);
+  border: 2px solid #c3f2ff;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.admin-card:hover {
+  transform: translateY(-5px);
+  background: rgba(110, 195, 247, 0.3);
+}
+
+.admin-card h3 {
+  color: #c3f2ff;
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0, 40, 60, 0.5);
+}
+
+/* --- Inputs --- */
+.admin-card input[type="text"],
+.admin-card input[type="number"],
+.admin-card select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 15px;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #c3f2ff;
+  font-family: 'Comic Neue', cursive;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.admin-card input:focus,
+.admin-card select:focus {
+  background: rgba(110, 195, 247, 0.2);
+  box-shadow: 0 0 10px rgba(195, 242, 255, 0.4);
+}
+
+/* --- Buttons --- */
+.admin-button {
+  width: 100%;
+  background: linear-gradient(45deg, #6ec3f7, #2b5876);
+  border: none;
+  border-radius: 25px;
+  font-size: 1.1rem;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  box-shadow: 0 5px 15px rgba(110, 195, 247, 0.4);
+}
+
+.admin-button:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(45deg, #2b5876, #4e4376);
+}
+
+/* --- Footer --- */
+.footer {
+  background: rgba(14, 121, 188, 0.9);
+  color: #c3f2ff;
+  padding: 30px 20px;
+  text-align: center;
+  font-size: 14px;
+  border-top: none;
+  box-shadow: 0 -5px 20px rgba(14, 121, 188, 0.3);
+}
+
+/* --- Animations --- */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    height: auto;
+  }
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .admin-card {
+    padding: 1.2rem;
+  }
+}

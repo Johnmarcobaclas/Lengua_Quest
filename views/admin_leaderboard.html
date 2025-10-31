@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lengua Quest - Leaderboards</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Poppins and Comic Neue -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Link to separated custom CSS -->
+    <link rel="stylesheet" href="../css/admin_dashboard.css"> 
+
+    <!-- Load Tailwind CSS via CDN and config (Must be repeated in each HTML file) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script type="module" src="../js/admin_leaderboard.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-dark': '#1A202C', 
+                        'secondary-dark': '#2D3748',
+                        'accent-cyan': '#c3f2ff', 
+                        'accent-light': '#e0f4ff',
+                        'card-bg': 'rgba(45, 55, 72, 0.8)',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        comic: ['"Comic Neue"', 'cursive'],
+                    },
+                },
+            }
+        }
+    </script>
+</head>
+<body class="main flex flex-col">
+    <!-- Header Section with Navigation -->
+    <header class="header">
+        <div class="companyName">
+            <i class="fas fa-hat-wizard logo text-4xl" style="color: #c3f2ff;"></i>
+            <h2>Lengua Quest - Admin</h2>
+        </div>
+        <nav class="nav-links">
+            <a href="../views/admin_dashboard.html" class="nav-button"><i class="fas fa-chart-line"></i> Dashboard</a>
+            <a href="../views/admin_leaderboard.html" class="nav-button active"><i class="fas fa-trophy"></i> Leaderboards</a>
+            <a href="../views/admin_playerProgress.html" class="nav-button"><i class="fas fa-users"></i> Player Roster</a>
+            <a href="../views/gameCurrency.html" class="nav-button"><i class="fas fa-coins"></i> Game Currency</a>
+            <a href="../index.html" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <div class="main-content p-4 md:p-8 flex-grow">
+        
+        <!-- Page Title Banner -->
+        <div class="bg-card-bg p-6 rounded-xl mb-8 border border-accent-cyan/20">
+            <h1 class="text-3xl sm:text-4xl text-accent-cyan font-comic mb-2">
+                <i class="fas fa-trophy mr-3 text-yellow-400"></i>
+                Leaderboard Management
+            </h1>
+            <p class="text-accent-light font-sans text-lg">
+                Review top players and control seasonal leaderboard functions.
+            </p>
+        </div>
+
+        <!-- Admin Sections: Grid Layout for responsiveness -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+            <!-- 1. Top 5 Global Scores -->
+            <div class="admin-card lg:col-span-2">
+                <h3><i class="fas fa-list-ol"></i> Global XP Rankings (Top 5)</h3>
+                <p class="mb-4 text-sm text-accent-light/80">
+                    Live view of the highest experience point totals.
+                </p>
+                <!-- Leaderboard List (Mock data for the top 5, populated by JS on load) -->
+                <ul id="leaderboard" class="space-y-3 mb-6 max-h-96 overflow-y-auto">
+                    <!-- Content will be loaded by admin_leaderboard.js -->
+                    <li class="flex justify-center items-center p-4 text-accent-light/60">
+                        <i class="fas fa-spinner fa-spin mr-2"></i> Loading leaderboard data...
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 2. Leaderboard Actions -->
+            <div class="admin-card">
+                <h3><i class="fas fa-cogs"></i> Seasonal Control</h3>
+                <p class="mb-4 text-sm text-accent-light/80">
+                    Perform high-impact actions on the leaderboard data.
+                </p>
+
+                <div class="p-4 rounded-lg bg-secondary-dark border border-amber-500/30 mb-4">
+                    <p class="text-sm font-comic text-amber-300 mb-1">Current Season:</p>
+                    <p id="seasonNumber" class="text-2xl font-bold text-accent-cyan mb-3">Season 1</p>
+                    <p class="text-sm font-comic text-amber-300 mb-1">Season Ends:</p>
+                    <p id="seasonEndDate" class="text-xl font-bold text-accent-light">Loading...</p>
+                </div>
+
+                <div class="p-3 rounded-lg bg-blue-900/30 border border-blue-500/30 mb-4">
+                    <p class="text-xs text-blue-300">
+                        <i class="fas fa-info-circle mr-1"></i>
+                        Seasons automatically reset every 3 months. Manual reset starts a new season immediately.
+                    </p>
+                </div>
+
+                <button id="resetLeaderboardBtn" class="admin-button bg-red-600 hover:bg-red-700 w-full mt-4">
+                    <i class="fas fa-redo-alt mr-2"></i> Reset Season (Manual)
+                </button>
+               
+            </div>
+            
+        </div>
+        
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <p>&copy; 2025 LenguaQuest. All rights reserved. | Admin Control Panel</p>
+    </footer>
+
+
+</body>
+</html>

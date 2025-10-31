@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lengua Quest - Admin Dashboard</title>
+<!-- Tailwind (for responsive utilities) -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Custom CSS -->
+<link rel="stylesheet" href="../css/admin_dashboard.css">
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Firebase SDK -->
+<script type="module" src="../js/admin_dashboard.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-dark': '#1A202C',
+                        'secondary-dark': '#2D3748',
+                        'accent-cyan': '#c3f2ff',
+                        'accent-light': '#e0f4ff',
+                        'card-bg': 'rgba(45,55,72,0.8)',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        comic: ['"Comic Neue"', 'cursive'],
+                    },
+                },
+            }
+        }
+    </script>
+</head>
+
+<body class="main flex flex-col">
+    
+    <header class="header">
+        <div class="companyName">
+            <i class="fas fa-hat-wizard logo text-4xl text-accent-cyan"></i>
+            <h2>Lengua Quest - Admin</h2>
+        </div>
+        <nav class="nav-links">
+            <a href="../views/admin_dashboard.html" class="nav-button active"><i class="fas fa-chart-line"></i> Dashboard</a>
+            <a href="../views/admin_leaderboard.html" class="nav-button"><i class="fas fa-trophy"></i> Leaderboards</a>
+            <a href="../views/admin_playerProgress.html" class="nav-button"><i class="fas fa-users"></i> Player Progress</a>
+            <a href="../views/gameCurrency.html" class="nav-button"><i class="fas fa-coins"></i> Game Currency</a>
+            
+            <a href="../index.html" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content p-4 md:p-8 flex-grow">
+        <!-- Welcome Banner -->
+        <div class="bg-card-bg p-6 rounded-xl mb-8 border border-accent-cyan/20">
+            <h1 class="text-3xl sm:text-4xl text-accent-cyan font-comic mb-2">
+                <i class="fas fa-house-chimney mr-3 text-emerald-400"></i>
+                Admin Overview
+            </h1>
+            <p class="text-accent-light text-lg">Quick statistics and player performance summary.</p>
+        </div>
+
+        <!-- Game Wallet Card -->
+        <div class="admin-card mb-8">
+            <h3><i class="fas fa-wallet"></i> Game Wallet</h3>
+            <p class="text-accent-light/80 mb-4">Your current crystal balance</p>
+            <div class="flex items-center justify-center p-8 bg-gradient-to-r from-cyan-900/30 to-blue-900/30 rounded-lg border-2 border-accent-cyan/40">
+                <div class="text-center">
+                    <i class="fas fa-gem text-6xl text-accent-cyan mb-4 animate-pulse"></i>
+                    <div class="flex items-center justify-center gap-3">
+                        <span id="gameWallet" class="text-5xl font-bold text-accent-cyan font-comic">0</span>
+                        <span class="text-2xl text-accent-light font-comic">Crystals</span>
+                    </div>
+                    <p class="text-accent-light/60 mt-4 text-sm">Updates in real-time</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Leaderboards -->
+            <a href="../views/admin_leaderboard.html" class="admin-card hover:scale-[1.02] transition-transform">
+                <h3><i class="fas fa-trophy"></i> Leaderboards</h3>
+                <p class="text-accent-light/80 mb-4">Top players and their achievements.</p>
+                <ul id="topLeaderboard" class="space-y-3">
+                    <li class="flex justify-center items-center p-2 text-accent-light/60">
+                        <i class="fas fa-spinner fa-spin mr-2"></i> Loading leaderboard...
+                    </li>
+                </ul>
+            </a>
+
+            <!-- Player Progress -->
+            <a href="../views/admin_playerProgress.html" class="admin-card hover:scale-[1.02] transition-transform">
+                <h3><i class="fas fa-users"></i> Player Progress</h3>
+                <p class="text-accent-light/80 mb-4">Monitor learning progress and world completion.</p>
+                <div id="playerProgressChart" class="h-32 bg-primary-dark/60 rounded-lg flex flex-col justify-center text-accent-cyan font-comic p-3">
+                    Loading player data...
+                </div>
+            </a>
+
+            <!-- Total Users -->
+            <div class="admin-card col-span-1 lg:col-span-2">
+                <h3><i class="fas fa-user-friends"></i> Total Users</h3>
+                <p class="text-accent-light/80 mb-4">Overview of registered users with their basic info.</p>
+                <div id="totalUserList" class="grid sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2025 LenguaQuest. All rights reserved. | Admin Control Panel</p>
+    </footer>
+
+
+</body>
+</html>

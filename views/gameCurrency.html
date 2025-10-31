@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crystal Fragments Purchase Module</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Luckiest+Guy&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/gameCurrency.css">
+    <script type="module" src="../js/gameCurency.js"></script>
+</head>
+<body>
+
+    <div class="purchase-container">
+
+        <!-- 🔙 BACK BUTTON -->
+        <div class="flex justify-between items-center mb-6">
+            <a href="/views/admin_dashboard.html" class="back-btn flex items-center gap-2 text-white font-bold px-4 py-2 rounded-lg transition">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+
+        <!-- Main Header -->
+        <h1 class="title">REAL MONEY &rarr; CRYSTAL FRAGMENTS (₱)</h1>
+        <p class="text-center text-xl mb-8 text-blue-300">Select a pack below to initiate your secure purchase.</p>
+
+        <!-- Pack Selection Grid -->
+        <div class="pack-grid">
+            <!-- 1. Starter Pack -->
+            <div class="pack-card" data-pack-name="Starter Pack" data-pack-price="20" data-price-id="price_1SKh7b1PgQ5N4QzS9IQLMm8L">
+                <div class="card-image-wrapper">
+                    <i class="fas fa-gem card-icon"></i>
+                </div>
+                <div class="card-details">
+                    <div class="pack-name">Starter Pack</div>
+                    <div class="fragments-amount">100</div>
+                    <div class="description-text">Affordable entry-level pack</div>
+                    <span class="price-tag">₱20</span>
+                </div>
+            </div>
+
+            <!-- 2. Explorer Pack -->
+            <div class="pack-card" data-pack-name="Explorer Pack" data-pack-price="79" data-price-id="price_1SKhAR1PgQ5N4QzSi4R7nJLx">
+                <div class="card-image-wrapper">
+                    <i class="fas fa-cubes card-icon"></i>
+                    <span class="bonus-text">50 (+10%) BONUS</span>
+                </div>
+                <div class="card-details">
+                    <div class="pack-name">Explorer Pack</div>
+                    <div class="fragments-amount">500</div>
+                    <div class="description-text">Great value for casual players</div>
+                    <span class="price-tag">₱79</span>
+                </div>
+            </div>
+
+            <!-- 3. Hero Pack -->
+            <div class="pack-card hero" data-pack-name="Hero Pack" data-pack-price="149" data-price-id="price_1SKhAs1PgQ5N4QzSdMO18pM9">
+                <div class="card-image-wrapper">
+                    <i class="fas fa-crown card-icon"></i>
+                    <span class="bonus-text">150 (+12%) BONUS</span>
+                </div>
+                <div class="card-details">
+                    <div class="pack-name">Hero Pack</div>
+                    <div class="fragments-amount">1,200</div>
+                    <div class="description-text">Balanced option for regulars</div>
+                    <span class="price-tag">₱149</span>
+                </div>
+            </div>
+
+            <!-- 4. Champion Pack -->
+            <div class="pack-card champion" data-pack-name="Champion Pack" data-pack-price="299" data-price-id="price_1SKhBc1PgQ5N4QzStcGXB9Z1">
+                <div class="card-image-wrapper">
+                    <i class="fas fa-bolt card-icon"></i>
+                    <span class="bonus-text">400 (+15%) BONUS</span>
+                </div>
+                <div class="card-details">
+                    <div class="pack-name">Champion Pack</div>
+                    <div class="fragments-amount">2,800</div>
+                    <div class="description-text">Best choice for frequent players</div>
+                    <span class="price-tag">₱299</span>
+                </div>
+            </div>
+
+            <!-- 5. Legend Pack -->
+            <div class="pack-card legend" data-pack-name="Legend Pack" data-pack-price="599" data-price-id="price_1SKhCM1PgQ5N4QzSaX6EZIY3">
+                <div class="card-image-wrapper">
+                    <i class="fas fa-star card-icon"></i>
+                    <span class="bonus-text" style="background-color: var(--color-deep-blue);">1,000 (+20%) MEGA BONUS</span>
+                </div>
+                <div class="card-details">
+                    <div class="pack-name">Legend Pack</div>
+                    <div class="fragments-amount">6,000</div>
+                    <div class="description-text">Premium deal for dedicated fans</div>
+                    <span class="price-tag">₱599</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

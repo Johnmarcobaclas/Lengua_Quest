@@ -1,0 +1,348 @@
+
+        /* NEW COLOR PALETTE based on the user's blue theme request */
+        :root {
+            --color-deep-blue: #004d80; 
+            --color-sky-blue: #00aaff;
+            --color-accent: #fcd34d; /* Retained a touch of gold for fragments */
+            --color-overlay: rgba(0, 0, 0, 0.7); /* Dark semi-transparent overlay */
+            --color-text-light: #e0f4ff; 
+            --color-glass-bg: rgba(255, 255, 255, 0.15); /* Semi-transparent white for glass effect */
+            --color-legend-gradient: linear-gradient(135deg, #00aaff, #0056b3); /* Legendary highlight */
+        }
+
+        body {
+            /* Integrated background style from the user's snippet */
+            font-family: 'Comic Neue', cursive, sans-serif;
+            background: 
+                linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+            url('../assets/frontpage 1.png')no-repeat center center fixed;
+            background-size: cover;
+            color: var(--color-text-light);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+
+        .purchase-container {
+            width: 100%;
+            max-width: 1300px;
+            /* Applying a subtle backdrop filter to the whole content area for balance */
+            backdrop-filter: blur(2px);
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        /* --- Header Styling --- */
+        .title {
+            font-family: 'Luckiest Guy', cursive, sans-serif; /* Using Luckiest Guy as a display font */
+            font-size: 3rem;
+            font-weight: 900;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 40px;
+            text-shadow: 0 0 15px rgba(3, 86, 251, 0.8), 0 0 5px #fff;
+        }
+
+        /* --- Card Grid Layout --- */
+        .pack-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+        }
+
+        /* --- Individual Card Styling (The Picture Button) --- */
+        .pack-card {
+            /* Glassmorphism/Dark UI base */
+            background: var(--color-deep-blue);
+            backdrop-filter: blur(5px);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(249, 249, 249, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease-in-out;
+            cursor: pointer;
+            border: 2px solid var(--color-deep-blue);
+            position: relative;
+        }
+
+        .pack-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 40px rgba(0, 170, 255, 0.5); /* Glowing blue shadow */
+            border-color: var(--color-sky-blue);
+        }
+
+        /* Legend Card specific styling - High contrast blue/white */
+        .pack-card.legend {
+            background: var(--color-deep-blue);
+            border: 4px solid var(--color-accent);
+            color: white; /* Ensure text is white on the blue gradient */
+            box-shadow: 0 10px 40px rgba(252, 211, 77, 0.7); /* Golden shadow */
+        }
+        
+        .pack-card.legend .pack-name,
+        .pack-card.legend .price-tag,
+        .pack-card.legend .fragments-amount,
+        .pack-card.legend .bonus-text,
+        .pack-card.legend .description-text {
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        .pack-card.legend .price-tag {
+            background-color: #fff;
+            color: var(--color-deep-blue);
+            font-weight: 900;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        /* The 'Picture Button' Area */
+        .card-image-wrapper {
+            width: 100%;
+            height: 180px;
+            background: rgba(0, 0, 0, 0.3); /* Darker area for the icon */
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            border-bottom: 2px solid var(--color-deep-blue);
+        }
+        
+        /* Placeholder Image/Icon for the 'Picture' */
+        .card-icon {
+            font-size: 4.5rem;
+            color: var(--color-sky-blue);
+            text-shadow: 0 0 10px rgba(0, 170, 255, 0.8);
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        .pack-card.legend .card-icon {
+            color: var(--color-accent);
+            text-shadow: 0 0 20px var(--color-accent);
+        }
+
+        .pack-card.hero .card-icon { color: #818cf8; } /* Indigo for Hero */
+        .pack-card.champion .card-icon { color: #dc2626; } /* Red for Champion */
+
+        .bonus-text {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #ef4444; /* Red for bonus */
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+            font-family: 'Comic Neue', cursive;
+            display: none; 
+        }
+        
+        .pack-card:nth-child(n+2) .bonus-text {
+            display: block;
+        }
+
+        .card-details {
+            padding: 16px;
+            text-align: center;
+        }
+
+        .pack-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #fff;
+            font-family: 'Luckiest Guy', cursive;
+        }
+
+        .fragments-amount {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--color-accent);
+            margin-bottom: 10px;
+            line-height: 1;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .price-tag {
+            background-color: var(--color-dark-blue);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 15px;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            font-size: 1.2rem;
+            transition: background-color 0.2s;
+        }
+        
+        .description-text {
+            font-size: 1rem;
+            color: var(--color-text-light);
+            margin-top: 10px;
+            min-height: 34px;
+        }
+
+        /* --- Modal (Fill-up Form) Styling --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none; 
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            /* Applying the new glass-like style to the modal */
+            background-color: var(--color-glass-bg);
+            backdrop-filter: blur(8px);
+            padding: 40px;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 40px rgba(0, 170, 255, 0.5);
+            border: 3px solid var(--color-sky-blue);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            position: relative; /* Needed for close button position */
+        }
+        
+        .modal-overlay.open .modal-content {
+            transform: scale(1);
+        }
+
+        .close-button {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 2.5rem;
+            color: var(--color-text-light);
+            cursor: pointer;
+            transition: color 0.2s;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .close-button:hover {
+            color: #ef4444;
+            transform: rotate(90deg);
+        }
+        
+        .form-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .form-header h3 {
+            font-family: 'Luckiest Guy', cursive;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            margin-bottom: 5px;
+        }
+
+        .form-header p {
+            font-size: 1.1rem;
+            color: var(--color-text-light);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: var(--color-sky-blue);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background-color: rgba(0, 0, 0, 0.4); /* Darker input background for contrast */
+            color: var(--color-text-light);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--color-accent);
+            outline: none;
+            box-shadow: 0 0 5px var(--color-accent);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            /* Using the blue highlight color for the button */
+            background: linear-gradient(90deg, #007bff, #00aaff); 
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 122, 255, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(90deg, #0056b3, #007bff); 
+            transform: translateY(-3px);
+        }
+
+     
+        .back-btn {
+            background: linear-gradient(90deg, var(--color-deep-blue), var(--color-sky-blue));
+            text-shadow: 0 0 5px rgba(0,0,0,0.3);
+            box-shadow: 0 4px 10px rgba(0,170,255,0.4);
+        }
+        .back-btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(90deg, var(--color-sky-blue), #007bff);
+        }
+
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            .pack-grid {
+                grid-template-columns: 1fr;
+            }
+            .pack-card {
+                max-width: 90%;
+                margin: 0 auto;
+            }
+            .modal-content {
+                padding: 20px;
+            }
+        }

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Success - LenguaQuest</title>
+  
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts: Poppins and Comic Neue -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+  
+  <!-- Link to custom CSS -->
+  <link rel="stylesheet" href="../css/admin_dashboard.css">
+  
+  <!-- Load Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary-dark': '#1A202C', 
+            'secondary-dark': '#2D3748',
+            'accent-cyan': '#c3f2ff', 
+            'accent-light': '#e0f4ff',
+            'card-bg': 'rgba(45, 55, 72, 0.8)',
+          },
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+            comic: ['"Comic Neue"', 'cursive'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    
+    .success-animation {
+      animation: scaleIn 0.5s ease-out;
+    }
+    
+    @keyframes scaleIn {
+      0% {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+    
+    .checkmark-circle {
+      animation: fillCircle 0.4s ease-in-out 0.2s forwards;
+      transform: scale(0);
+    }
+    
+    @keyframes fillCircle {
+      0% {
+        transform: scale(0);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+    
+    .checkmark-check {
+      animation: drawCheck 0.5s ease-in-out 0.5s forwards;
+      stroke-dasharray: 50;
+      stroke-dashoffset: 50;
+    }
+    
+    @keyframes drawCheck {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+    
+    .redirect-timer {
+      font-variant-numeric: tabular-nums;
+    }
+    
+    .hidden {
+      display: none !important;
+    }
+  </style>
+  
+  <script type="module" src="../js/return.js"></script>
+</head>
+<body class="main">
+  <section id="loading" class="text-center">
+    <div class="admin-card max-w-2xl mx-auto">
+      <i class="fas fa-spinner fa-spin text-6xl text-accent-cyan mb-4"></i>
+      <h2 class="text-2xl font-comic text-accent-cyan mb-2">Processing Payment...</h2>
+      <p class="text-accent-light">Please wait while we verify your transaction.</p>
+    </div>
+  </section>
+  
+  <!-- Success State -->
+  <section id="success" class="hidden text-center">
+    <div class="admin-card max-w-2xl mx-auto success-animation">
+      <!-- Success Checkmark SVG -->
+      <div class="mb-6 flex justify-center">
+        <svg width="120" height="120" viewBox="0 0 120 120">
+          <circle class="checkmark-circle" cx="60" cy="60" r="50" fill="#22c55e" opacity="0.2"/>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#22c55e" stroke-width="4"/>
+          <path class="checkmark-check" d="M 35 60 L 50 75 L 85 40" fill="none" stroke="#22c55e" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      
+      <!-- Success Message -->
+      <h1 class="text-4xl font-comic text-accent-cyan mb-4">
+        <i class="fas fa-check-circle mr-2"></i>
+        Payment Successful!
+      </h1>
+      
+      <div class="bg-secondary-dark/50 rounded-xl p-6 mb-6 border-2 border-green-500/30">
+        <p class="text-lg text-accent-light mb-3">
+          Thank you for your purchase! We appreciate your business.
+        </p>
+        <p class="text-accent-light mb-2">
+          A confirmation email has been sent to:
+        </p>
+        <p class="text-xl font-semibold text-accent-cyan">
+          <i class="fas fa-envelope mr-2"></i>
+          <span id="customer-email">your@email.com</span>
+        </p>
+      </div>
+      
+      <!-- Redirect Info -->
+      <div class="bg-blue-900/30 rounded-xl p-5 mb-6 border-2 border-accent-cyan/30">
+        <p class="text-accent-light mb-2">
+          <i class="fas fa-clock mr-2"></i>
+          Redirecting to Admin Dashboard in 
+          <span id="countdown" class="redirect-timer text-2xl font-bold text-accent-cyan">5</span> 
+          seconds...
+        </p>
+        <div class="w-full bg-secondary-dark rounded-full h-2 mt-3">
+          <div id="progress-bar" class="bg-accent-cyan h-2 rounded-full transition-all duration-1000" style="width: 0%"></div>
+        </div>
+      </div>
+      
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="../views/admin_dashboard.html" class="admin-button bg-accent-cyan hover:bg-accent-light text-primary-dark font-bold px-8 py-3 rounded-full transition-all inline-flex items-center justify-center">
+          <i class="fas fa-tachometer-alt mr-2"></i>
+          Go to Dashboard Now
+        </a>
+        <a href="mailto:support@lenguaquest.com" class="admin-button bg-secondary-dark hover:bg-primary-dark text-accent-light font-bold px-8 py-3 rounded-full transition-all inline-flex items-center justify-center border-2 border-accent-cyan/50">
+          <i class="fas fa-question-circle mr-2"></i>
+          Contact Support
+        </a>
+      </div>
+      
+      <!-- Additional Info -->
+      <div class="mt-8 pt-6 border-t-2 border-accent-cyan/20">
+        <p class="text-sm text-accent-light/70">
+          <i class="fas fa-info-circle mr-1"></i>
+          If you have any questions, please email 
+          <a href="mailto:support@lenguaquest.com" class="text-accent-cyan hover:underline">support@lenguaquest.com</a>
+        </p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Error State -->
+  <section id="error" class="hidden text-center">
+    <div class="admin-card max-w-2xl mx-auto">
+      <i class="fas fa-exclamation-triangle text-6xl text-red-500 mb-4"></i>
+      <h2 class="text-3xl font-comic text-red-400 mb-4">Payment Verification Failed</h2>
+      <p class="text-accent-light mb-6">
+        We couldn't verify your payment. Please try again or contact support.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="../views/checkout.html" class="admin-button bg-accent-cyan hover:bg-accent-light text-primary-dark font-bold px-8 py-3 rounded-full transition-all inline-flex items-center justify-center">
+          <i class="fas fa-redo mr-2"></i>
+          Try Again
+        </a>
+        <a href="mailto:support@lenguaquest.com" class="admin-button bg-red-600 hover:bg-red-700 text-white font-bold px-8 py-3 rounded-full transition-all inline-flex items-center justify-center">
+          <i class="fas fa-headset mr-2"></i>
+          Contact Support
+        </a>
+      </div>
+    </div>
+  </section>
+  
+</body>
+</html>
